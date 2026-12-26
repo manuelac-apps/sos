@@ -11,6 +11,7 @@
       --red-dark: #b71c1c;
       --blue: #0d47a1;
       --green: #1b8a4c;
+      --slate: #475569;
       --bg: #f4f6f8;
       --card: #ffffff;
       --text: #111827;
@@ -103,13 +104,13 @@
       padding: 12px;
       margin-bottom: 10px;
     }
+    .contact-box.family {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
     .contact-box.owner {
       background: #eff6ff;
       border-color: #bfdbfe;
-    }
-    .contact-box.secondary {
-      background: #f9fafb;
-      border-color: var(--border);
     }
     .contact-header {
       display: flex;
@@ -143,40 +144,89 @@
       color: #fff;
     }
     .btn-call { background: var(--red); }
+    .btn-call.family-btn { background: var(--slate); }
     .btn-call.owner-btn { background: var(--blue); }
-    .btn-call.sec-btn { background: #4b5563; }
     .btn-wa { background: var(--green); }
 
     .more-contacts {
       margin-bottom: 10px;
-      border: 1px solid var(--border);
+      border: 1.5px solid #cbd5e1;
       border-radius: 12px;
-      background: #ffffff;
+      background: #f8fafc;
       overflow: hidden;
     }
     .more-contacts summary {
       list-style: none;
-      padding: 10px 12px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--muted);
+      padding: 11px 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
     }
     .more-contacts summary::-webkit-details-marker { display: none; }
-    .more-contacts summary::after { content: "▾"; font-size: 0.9rem; }
-    .more-contacts[open] summary::after { content: "▴"; }
-    .more-body { padding: 0 10px 10px; }
+    .more-contacts summary::after {
+      content: "Ver ▾";
+      background: var(--slate);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .more-contacts[open] summary::after {
+      content: "Ocultar ▴";
+      background: #1e293b;
+    }
+    html[lang="en"] .more-contacts summary::after { content: "Show ▾"; }
+    html[lang="en"] .more-contacts[open] summary::after { content: "Hide ▴"; }
+
+    .more-body {
+      padding: 10px;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+    }
     .more-body .contact-box:last-child { margin-bottom: 0; }
 
-    .geo-box {
+    .med-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 4px 12px;
+    }
+    .med-list { list-style: none; font-size: 0.92rem; }
+    .med-list li {
+      padding: 8px 0;
+      border-bottom: 1px dashed #bbf7d0;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .med-list li:last-child { border-bottom: none; }
+    .med-k { color: #166534; font-weight: 600; }
+    .med-v { color: var(--text); font-weight: 700; text-align: right; }
+
+    .reward-note {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed #93c5fd;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    .tools-box {
       background: #f8fafc;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      margin: 4px 0 8px;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 8px;
       text-align: center;
     }
     .hint {
@@ -189,10 +239,11 @@
       color: #fff;
       border: none;
       border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.82rem;
+      padding: 9px 14px;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
+      width: 100%;
     }
     .btn-geo:disabled { opacity: 0.65; cursor: wait; }
     .geo-result { margin-top: 8px; }
@@ -213,31 +264,28 @@
       margin-top: 5px;
     }
 
-    .med-list { list-style: none; font-size: 0.92rem; }
-    .med-list li {
-      padding: 8px 0;
-      border-bottom: 1px dashed var(--border);
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
+    .sos-divider {
+      border: none;
+      border-top: 1px dashed var(--border);
+      margin: 12px 0 10px;
     }
-    .med-list li:last-child { border-bottom: none; }
-    .med-k { color: var(--muted); font-weight: 600; }
-    .med-v { font-weight: 700; text-align: right; }
-
+    .sos-note {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
     .btn-112 {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       width: 100%;
-      margin-top: 14px;
       padding: 12px;
       background: var(--red-dark);
       color: #fff;
       text-decoration: none;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       border-radius: 10px;
       letter-spacing: 0.3px;
     }
@@ -269,6 +317,7 @@
     </div>
 
     <div class="card">
+      <!-- 1. IDENTIDAD Y DATOS CLAVE -->
       <div class="name">MANUEL A.C.</div>
 
       <div class="pills">
@@ -291,7 +340,7 @@
         </div>
       </div>
 
-      <!-- CONTACTOS DE EMERGENCIA -->
+      <!-- 2. TELÉFONOS DE EMERGENCIA (ICE) -->
       <div class="section-title" data-es="Teléfonos de emergencia (ICE)" data-en="Emergency Contacts (ICE)">
         Teléfonos de emergencia (ICE)
       </div>
@@ -310,26 +359,26 @@
         </div>
       </div>
 
-      <div class="contact-box">
-        <div class="contact-header">
-          <div class="contact-info">
-            <span class="contact-role" data-es="Madre (ICE 2)" data-en="Mother (ICE 2)">Madre (ICE 2)</span>
-            <span class="contact-loc" data-es="Vitoria" data-en="Vitoria">Vitoria</span>
-          </div>
-          <span class="contact-num">+34 665 516 641</span>
-        </div>
-        <div class="btn-row">
-          <a class="btn btn-call" href="tel:+34665516641" data-es="📞 Llamar" data-en="📞 Call">📞 Llamar</a>
-          <a class="btn btn-wa" href="https://wa.me/34665516641" data-es="💬 WhatsApp" data-en="💬 WhatsApp">💬 WhatsApp</a>
-        </div>
-      </div>
-
       <details class="more-contacts">
         <summary>
-          <span data-es="Otros contactos familiares (si no responden)" data-en="Other family contacts (if unreachable)">Otros contactos familiares (si no responden)</span>
+          <span data-es="Otros contactos familiares (ICE 2 y respaldo)" data-en="Other family contacts (ICE 2 &amp; backup)">Otros contactos familiares (ICE 2 y respaldo)</span>
         </summary>
         <div class="more-body">
-          <div class="contact-box secondary">
+          <div class="contact-box family">
+            <div class="contact-header">
+              <div class="contact-info">
+                <span class="contact-role" data-es="Madre (ICE 2)" data-en="Mother (ICE 2)">Madre (ICE 2)</span>
+                <span class="contact-loc" data-es="Vitoria" data-en="Vitoria">Vitoria</span>
+              </div>
+              <span class="contact-num">+34 665 516 641</span>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-call family-btn" href="tel:+34665516641" data-es="📞 Llamar" data-en="📞 Call">📞 Llamar</a>
+              <a class="btn btn-wa" href="https://wa.me/34665516641" data-es="💬 WhatsApp" data-en="💬 WhatsApp">💬 WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="contact-box family">
             <div class="contact-header">
               <div class="contact-info">
                 <span class="contact-role" data-es="Padre (Respaldo)" data-en="Father (Backup)">Padre (Respaldo)</span>
@@ -338,13 +387,13 @@
               <span class="contact-num">+34 6XX XXX XXX</span>
             </div>
             <div class="btn-row">
-              <a class="btn btn-call sec-btn" href="tel:+346XXXXXXXX" data-es="📞 Llamar" data-en="📞 Call">📞 Llamar</a>
+              <a class="btn btn-call family-btn" href="tel:+346XXXXXXXX" data-es="📞 Llamar" data-en="📞 Call">📞 Llamar</a>
               <a class="btn btn-wa" href="https://wa.me/346XXXXXXXX" data-es="💬 WhatsApp" data-en="💬 WhatsApp">💬 WhatsApp</a>
             </div>
           </div>
 
           <!-- Opcional: borra este bloque si prefieres no incluir a tu hermano -->
-          <div class="contact-box secondary">
+          <div class="contact-box family">
             <div class="contact-header">
               <div class="contact-info">
                 <span class="contact-role" data-es="Hermano (Respaldo)" data-en="Brother (Backup)">Hermano (Respaldo)</span>
@@ -353,14 +402,43 @@
               <span class="contact-num">+34 6XX XXX XXX</span>
             </div>
             <div class="btn-row">
-              <a class="btn btn-call sec-btn" href="tel:+346XXXXXXXX" data-es="📞 Llamar" data-en="📞 Call">📞 Llamar</a>
+              <a class="btn btn-call family-btn" href="tel:+346XXXXXXXX" data-es="📞 Llamar" data-en="📞 Call">📞 Llamar</a>
               <a class="btn btn-wa" href="https://wa.me/346XXXXXXXX" data-es="💬 WhatsApp" data-en="💬 WhatsApp">💬 WhatsApp</a>
             </div>
           </div>
         </div>
       </details>
 
-      <!-- MOCHILA PERDIDA -->
+      <!-- 3. INFORMACIÓN MÉDICA -->
+      <div class="section-title" data-es="Información médica" data-en="Medical Information">
+        Información médica
+      </div>
+      <div class="med-box">
+        <ul class="med-list">
+          <li>
+            <span class="med-k" data-es="Alergias conocidas" data-en="Known allergies">Alergias conocidas</span>
+            <span class="med-v" data-es="Ninguna" data-en="None">Ninguna</span>
+          </li>
+          <li>
+            <span class="med-k" data-es="Medicación habitual" data-en="Current medication">Medicación habitual</span>
+            <span class="med-v" data-es="Ninguna" data-en="None">Ninguna</span>
+          </li>
+          <li>
+            <span class="med-k" data-es="Cirugías previas" data-en="Past surgeries">Cirugías previas</span>
+            <span class="med-v" data-es="Peritonitis (2008)" data-en="Peritonitis (2008)">Peritonitis (2008)</span>
+          </li>
+          <li>
+            <span class="med-k" data-es="Última vacuna tétanos" data-en="Last tetanus shot">Última vacuna tétanos</span>
+            <span class="med-v" data-es="2025" data-en="2025">2025</span>
+          </li>
+          <li>
+            <span class="med-k" data-es="Idioma" data-en="Language">Idioma</span>
+            <span class="med-v" data-es="Español" data-en="Spanish">Español</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 4. MOCHILA PERDIDA -->
       <div class="section-title" data-es="¿Has encontrado esta mochila?" data-en="Found this backpack?">
         ¿Has encontrado esta mochila?
       </div>
@@ -376,14 +454,23 @@
           <a class="btn btn-call owner-btn" href="tel:+34665409624" data-es="📞 Llamar" data-en="📞 Call">📞 Llamar</a>
           <a class="btn btn-wa" href="https://wa.me/34665409624" data-es="💬 WhatsApp" data-en="💬 WhatsApp">💬 WhatsApp</a>
         </div>
+        <p class="reward-note"
+           data-es="Se gratificará su devolución. ¡Muchas gracias!"
+           data-en="Reward offered for its return. Thank you!">
+          Se gratificará su devolución. ¡Muchas gracias!
+        </p>
       </div>
 
-      <!-- UBICACIÓN GPS -->
-      <div class="geo-box">
+      <!-- 5. UBICACIÓN GPS Y 112 -->
+      <div class="section-title" data-es="Ubicación y emergencias" data-en="Location &amp; Emergency Services">
+        Ubicación y emergencias
+      </div>
+
+      <div class="tools-box">
         <p class="hint"
-           data-es="Si es una emergencia o has encontrado la mochila, obtén tu ubicación para dictarla al 112 o enviarla por WhatsApp:"
-           data-en="If this is an emergency or you found the backpack, get your location to share with 112 or via WhatsApp:">
-          Si es una emergencia o has encontrado la mochila, obtén tu ubicación para dictarla al 112 o enviarla por WhatsApp:
+           data-es="Obtén tu posición GPS para dictarla al 112 o adjuntarla automáticamente a los botones de WhatsApp:"
+           data-en="Get your GPS coordinates to read to 112 or attach automatically to the WhatsApp buttons:">
+          Obtén tu posición GPS para dictarla al 112 o adjuntarla automáticamente a los botones de WhatsApp:
         </p>
         <button type="button" class="btn-geo" id="geo-btn" onclick="getLocation()"
                 data-es="📍 Obtener ubicación actual (GPS)"
@@ -398,40 +485,20 @@
             ✓ Lista: al pulsar cualquier botón de WhatsApp se adjuntará automáticamente.
           </div>
         </div>
-      </div>
 
-      <!-- INFORMACIÓN MÉDICA -->
-      <div class="section-title" data-es="Información médica" data-en="Medical Information">
-        Información médica
-      </div>
-      <ul class="med-list">
-        <li>
-          <span class="med-k" data-es="Alergias conocidas" data-en="Known allergies">Alergias conocidas</span>
-          <span class="med-v" data-es="Ninguna" data-en="None">Ninguna</span>
-        </li>
-        <li>
-          <span class="med-k" data-es="Medicación habitual" data-en="Current medication">Medicación habitual</span>
-          <span class="med-v" data-es="Ninguna" data-en="None">Ninguna</span>
-        </li>
-        <li>
-          <span class="med-k" data-es="Cirugías previas" data-en="Past surgeries">Cirugías previas</span>
-          <span class="med-v" data-es="Peritonitis (2008)" data-en="Peritonitis (2008)">Peritonitis (2008)</span>
-        </li>
-        <li>
-          <span class="med-k" data-es="Última vacuna tétanos" data-en="Last tetanus shot">Última vacuna tétanos</span>
-          <span class="med-v" data-es="2025" data-en="2025">2025</span>
-        </li>
-        <li>
-          <span class="med-k" data-es="Idioma" data-en="Language">Idioma</span>
-          <span class="med-v" data-es="Español" data-en="Spanish">Español</span>
-        </li>
-      </ul>
+        <hr class="sos-divider" />
 
-      <a class="btn-112" href="tel:112"
-         data-es="🚨 Llamar al 112 (Emergencias España / UE)"
-         data-en="🚨 Call 112 (Emergency Spain / EU)">
-        🚨 Llamar al 112 (Emergencias España / UE)
-      </a>
+        <p class="sos-note"
+           data-es="Solo en caso de emergencia grave · Abre el marcador del teléfono"
+           data-en="Serious emergency only · Opens the phone dialer">
+          Solo en caso de emergencia grave · Abre el marcador del teléfono
+        </p>
+        <a class="btn-112" href="tel:112"
+           data-es="🚨 Llamar al 112 (Emergencias España / UE)"
+           data-en="🚨 Call 112 (Emergency Spain / EU)">
+          🚨 Llamar al 112 (Emergencias España / UE)
+        </a>
+      </div>
 
       <div class="footer" data-es="Última actualización: Diciembre 2026" data-en="Last updated: December 2026">
         Última actualización: Diciembre 2026
