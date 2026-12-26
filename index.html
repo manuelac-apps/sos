@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>SOS / ICE — Manuel A.C.</title>
   <style>
     :root {
@@ -76,7 +77,13 @@
     }
     .pill-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
     .pill-value { font-size: 1.05rem; font-weight: 800; margin-top: 2px; }
-    .pill-value.blood { color: var(--red); }
+    .pill-value.blood {
+      color: var(--red);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
 
     .section-title {
       font-size: 0.8rem;
@@ -100,14 +107,27 @@
       background: #eff6ff;
       border-color: #bfdbfe;
     }
+    .contact-box.secondary {
+      background: #f9fafb;
+      border-color: var(--border);
+    }
     .contact-header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
+      gap: 8px;
       margin-bottom: 8px;
     }
+    .contact-info { display: flex; flex-direction: column; gap: 2px; }
     .contact-role { font-weight: 800; font-size: 0.9rem; }
-    .contact-num { font-family: monospace; font-size: 0.95rem; font-weight: 700; color: var(--muted); }
+    .contact-loc { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+    .contact-num {
+      font-family: monospace;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
 
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .btn {
@@ -124,7 +144,74 @@
     }
     .btn-call { background: var(--red); }
     .btn-call.owner-btn { background: var(--blue); }
+    .btn-call.sec-btn { background: #4b5563; }
     .btn-wa { background: var(--green); }
+
+    .more-contacts {
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+    .more-contacts summary {
+      list-style: none;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .more-contacts summary::-webkit-details-marker { display: none; }
+    .more-contacts summary::after { content: "▾"; font-size: 0.9rem; }
+    .more-contacts[open] summary::after { content: "▴"; }
+    .more-body { padding: 0 10px 10px; }
+    .more-body .contact-box:last-child { margin-bottom: 0; }
+
+    .geo-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin: 4px 0 8px;
+      text-align: center;
+    }
+    .hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .btn-geo {
+      background: #1e293b;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-geo:disabled { opacity: 0.65; cursor: wait; }
+    .geo-result { margin-top: 8px; }
+    .geo-coords {
+      font-family: monospace;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text);
+      background: #e2e8f0;
+      padding: 5px 8px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+    .geo-ready {
+      font-size: 0.74rem;
+      color: var(--green);
+      font-weight: 700;
+      margin-top: 5px;
+    }
 
     .med-list { list-style: none; font-size: 0.92rem; }
     .med-list li {
@@ -138,11 +225,28 @@
     .med-k { color: var(--muted); font-weight: 600; }
     .med-v { font-weight: 700; text-align: right; }
 
+    .btn-112 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px;
+      background: var(--red-dark);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      border-radius: 10px;
+      letter-spacing: 0.3px;
+    }
+
     .footer {
       text-align: center;
       font-size: 0.75rem;
       color: var(--muted);
-      margin-top: 14px;
+      margin-top: 12px;
     }
   </style>
 </head>
@@ -170,26 +274,34 @@
       <div class="pills">
         <div class="pill">
           <div class="pill-label" data-es="Grupo" data-en="Blood">Grupo</div>
-          <div class="pill-value blood">B+</div>
+          <div class="pill-value blood">
+            <svg width="13" height="16" viewBox="0 0 24 29" fill="currentColor" aria-hidden="true">
+              <path d="M12 2 C12 2 3 12.5 3 18.5 A9 9 0 0 0 21 18.5 C21 12.5 12 2 12 2 Z"/>
+            </svg>
+            B+
+          </div>
         </div>
         <div class="pill">
           <div class="pill-label" data-es="Nacimiento" data-en="DOB">Nacimiento</div>
           <div class="pill-value">23/12/1996</div>
         </div>
         <div class="pill">
-          <div class="pill-label" data-es="Alergias" data-en="Allergies">Alergias</div>
-          <div class="pill-value" data-es="NO" data-en="NONE">NO</div>
+          <div class="pill-label" data-es="Edad" data-en="Age">Edad</div>
+          <div class="pill-value" id="age-val" data-es="30 años" data-en="30 yrs">30 años</div>
         </div>
       </div>
 
-     <!-- CONTACTOS DE EMERGENCIA -->
+      <!-- CONTACTOS DE EMERGENCIA -->
       <div class="section-title" data-es="Teléfonos de emergencia (ICE)" data-en="Emergency Contacts (ICE)">
         Teléfonos de emergencia (ICE)
       </div>
 
       <div class="contact-box">
         <div class="contact-header">
-          <span class="contact-role" data-es="Pareja (ICE 1)" data-en="Partner (ICE 1)">Pareja (ICE 1)</span>
+          <div class="contact-info">
+            <span class="contact-role" data-es="Pareja (ICE 1 · Prioritario)" data-en="Partner (ICE 1 · Priority)">Pareja (ICE 1 · Prioritario)</span>
+            <span class="contact-loc" data-es="Local · Vive conmigo (Seseña)" data-en="Local · Lives with me (Seseña)">Local · Vive conmigo (Seseña)</span>
+          </div>
           <span class="contact-num">+34 655 189 990</span>
         </div>
         <div class="btn-row">
@@ -200,7 +312,10 @@
 
       <div class="contact-box">
         <div class="contact-header">
-          <span class="contact-role" data-es="Madre (ICE 2)" data-en="Mother (ICE 2)">Madre (ICE 2)</span>
+          <div class="contact-info">
+            <span class="contact-role" data-es="Madre (ICE 2)" data-en="Mother (ICE 2)">Madre (ICE 2)</span>
+            <span class="contact-loc" data-es="Vitoria" data-en="Vitoria">Vitoria</span>
+          </div>
           <span class="contact-num">+34 665 516 641</span>
         </div>
         <div class="btn-row">
@@ -209,6 +324,42 @@
         </div>
       </div>
 
+      <details class="more-contacts">
+        <summary>
+          <span data-es="Otros contactos familiares (si no responden)" data-en="Other family contacts (if unreachable)">Otros contactos familiares (si no responden)</span>
+        </summary>
+        <div class="more-body">
+          <div class="contact-box secondary">
+            <div class="contact-header">
+              <div class="contact-info">
+                <span class="contact-role" data-es="Padre (Respaldo)" data-en="Father (Backup)">Padre (Respaldo)</span>
+                <span class="contact-loc" data-es="Tarragona" data-en="Tarragona">Tarragona</span>
+              </div>
+              <span class="contact-num">+34 6XX XXX XXX</span>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-call sec-btn" href="tel:+346XXXXXXXX" data-es="📞 Llamar" data-en="📞 Call">📞 Llamar</a>
+              <a class="btn btn-wa" href="https://wa.me/346XXXXXXXX" data-es="💬 WhatsApp" data-en="💬 WhatsApp">💬 WhatsApp</a>
+            </div>
+          </div>
+
+          <!-- Opcional: borra este bloque si prefieres no incluir a tu hermano -->
+          <div class="contact-box secondary">
+            <div class="contact-header">
+              <div class="contact-info">
+                <span class="contact-role" data-es="Hermano (Respaldo)" data-en="Brother (Backup)">Hermano (Respaldo)</span>
+                <span class="contact-loc" data-es="Vitoria" data-en="Vitoria">Vitoria</span>
+              </div>
+              <span class="contact-num">+34 6XX XXX XXX</span>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-call sec-btn" href="tel:+346XXXXXXXX" data-es="📞 Llamar" data-en="📞 Call">📞 Llamar</a>
+              <a class="btn btn-wa" href="https://wa.me/346XXXXXXXX" data-es="💬 WhatsApp" data-en="💬 WhatsApp">💬 WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </details>
+
       <!-- MOCHILA PERDIDA -->
       <div class="section-title" data-es="¿Has encontrado esta mochila?" data-en="Found this backpack?">
         ¿Has encontrado esta mochila?
@@ -216,12 +367,36 @@
 
       <div class="contact-box owner">
         <div class="contact-header">
-          <span class="contact-role" data-es="Propietario (Manuel)" data-en="Owner (Manuel)">Propietario (Manuel)</span>
+          <div class="contact-info">
+            <span class="contact-role" data-es="Propietario (Manuel)" data-en="Owner (Manuel)">Propietario (Manuel)</span>
+          </div>
           <span class="contact-num">+34 665 409 624</span>
         </div>
         <div class="btn-row">
           <a class="btn btn-call owner-btn" href="tel:+34665409624" data-es="📞 Llamar" data-en="📞 Call">📞 Llamar</a>
           <a class="btn btn-wa" href="https://wa.me/34665409624" data-es="💬 WhatsApp" data-en="💬 WhatsApp">💬 WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- UBICACIÓN GPS -->
+      <div class="geo-box">
+        <p class="hint"
+           data-es="Si es una emergencia o has encontrado la mochila, obtén tu ubicación para dictarla al 112 o enviarla por WhatsApp:"
+           data-en="If this is an emergency or you found the backpack, get your location to share with 112 or via WhatsApp:">
+          Si es una emergencia o has encontrado la mochila, obtén tu ubicación para dictarla al 112 o enviarla por WhatsApp:
+        </p>
+        <button type="button" class="btn-geo" id="geo-btn" onclick="getLocation()"
+                data-es="📍 Obtener ubicación actual (GPS)"
+                data-en="📍 Get current location (GPS)">
+          📍 Obtener ubicación actual (GPS)
+        </button>
+        <div id="geo-result" class="geo-result" hidden>
+          <div id="geo-coords" class="geo-coords"></div>
+          <div id="geo-ready" class="geo-ready"
+               data-es="✓ Lista: al pulsar cualquier botón de WhatsApp se adjuntará automáticamente."
+               data-en="✓ Ready: tapping any WhatsApp button will now include it automatically.">
+            ✓ Lista: al pulsar cualquier botón de WhatsApp se adjuntará automáticamente.
+          </div>
         </div>
       </div>
 
@@ -252,6 +427,12 @@
         </li>
       </ul>
 
+      <a class="btn-112" href="tel:112"
+         data-es="🚨 Llamar al 112 (Emergencias España / UE)"
+         data-en="🚨 Call 112 (Emergency Spain / EU)">
+        🚨 Llamar al 112 (Emergencias España / UE)
+      </a>
+
       <div class="footer" data-es="Última actualización: Diciembre 2026" data-en="Last updated: December 2026">
         Última actualización: Diciembre 2026
       </div>
@@ -259,17 +440,90 @@
   </div>
 
   <script>
+    let lastCoords = null;
+
     function setLang(lang, btn) {
+      document.documentElement.lang = lang;
       document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       document.querySelectorAll('[data-' + lang + ']').forEach(el => {
         el.textContent = el.getAttribute('data-' + lang);
       });
+      updateWaLinks(lang);
     }
+
+    function updateAge() {
+      const today = new Date();
+      let age = today.getFullYear() - 1996;
+      const m = today.getMonth() - 11;
+      if (m < 0 || (m === 0 && today.getDate() < 23)) age--;
+
+      const el = document.getElementById('age-val');
+      el.setAttribute('data-es', age + ' años');
+      el.setAttribute('data-en', age + ' yrs');
+      el.textContent = document.documentElement.lang === 'en' ? (age + ' yrs') : (age + ' años');
+    }
+
+    function updateWaLinks(lang) {
+      if (!lastCoords) return;
+      const mapsUrl = `https://maps.google.com/?q=${lastCoords.lat},${lastCoords.lon}`;
+      const msg = lang === 'en'
+        ? `Hello, I scanned Manuel's SOS/ICE card. My current location is: ${mapsUrl}`
+        : `Hola, he escaneado la ficha SOS/ICE de Manuel. Mi ubicación actual es: ${mapsUrl}`;
+
+      document.querySelectorAll('.btn-wa').forEach(a => {
+        if (!a.dataset.baseHref) a.dataset.baseHref = a.getAttribute('href');
+        a.href = `${a.dataset.baseHref}?text=${encodeURIComponent(msg)}`;
+      });
+    }
+
+    function getLocation() {
+      const btn = document.getElementById('geo-btn');
+      const res = document.getElementById('geo-result');
+      const coordsEl = document.getElementById('geo-coords');
+      const readyEl = document.getElementById('geo-ready');
+      const lang = document.documentElement.lang || 'es';
+
+      if (!navigator.geolocation) {
+        coordsEl.textContent = lang === 'en'
+          ? 'GPS not supported on this device.'
+          : 'Este dispositivo no permite obtener GPS.';
+        readyEl.hidden = true;
+        res.hidden = false;
+        return;
+      }
+
+      btn.textContent = lang === 'en' ? '⏳ Locating...' : '⏳ Obteniendo GPS...';
+      btn.disabled = true;
+
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          const lat = pos.coords.latitude.toFixed(5);
+          const lon = pos.coords.longitude.toFixed(5);
+          const acc = Math.round(pos.coords.accuracy);
+          lastCoords = { lat, lon };
+
+          coordsEl.textContent = `GPS: ${lat}, ${lon} (±${acc} m)`;
+          readyEl.hidden = false;
+          res.hidden = false;
+          btn.hidden = true;
+          updateWaLinks(document.documentElement.lang || 'es');
+        },
+        () => {
+          const curLang = document.documentElement.lang || 'es';
+          btn.disabled = false;
+          btn.textContent = btn.getAttribute('data-' + curLang);
+          coordsEl.textContent = curLang === 'en'
+            ? 'Permission denied. You can still share it manually in WhatsApp.'
+            : 'Permiso no concedido. Puedes compartirla manualmente desde WhatsApp.';
+          readyEl.hidden = true;
+          res.hidden = false;
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      );
+    }
+
+    updateAge();
   </script>
-  <div class="footer" style="margin-top:10px; padding:8px; background:#fef2f2; border:1px solid #fecaca; border-radius:8px; color:#991b1b;"
-           data-es="AVISO"
-           data-en="AVISO EN INGLES">
-      </div>
 </body>
 </html>
