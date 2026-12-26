@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOS / ICE — Manuel A.C.</title>
+  <style>
+    :root {
+      --red: #d32f2f;
+      --red-dark: #b71c1c;
+      --blue: #0d47a1;
+      --green: #1b8a4c;
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      padding: 16px;
+    }
+    .container { max-width: 480px; margin: 0 auto; }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--red);
+      color: #fff;
+      padding: 14px 16px;
+      border-radius: 14px 14px 0 0;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; }
+    .topbar h1 { font-size: 1.05rem; letter-spacing: 0.4px; }
+    .lang-switch { display: flex; gap: 6px; }
+    .lang-btn {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: #fff; color: var(--red); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 14px 14px;
+      padding: 18px 16px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    }
+
+    .name { font-size: 1.5rem; font-weight: 800; text-align: center; margin-bottom: 12px; }
+
+    .pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .pill {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .pill-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .pill-value { font-size: 1.05rem; font-weight: 800; margin-top: 2px; }
+    .pill-value.blood { color: var(--red); }
+
+    .section-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin: 18px 0 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+
+    .contact-box {
+      background: #fff5f5;
+      border: 1px solid #fecaca;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .contact-box.owner {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+    .contact-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .contact-role { font-weight: 800; font-size: 0.9rem; }
+    .contact-num { font-family: monospace; font-size: 0.95rem; font-weight: 700; color: var(--muted); }
+
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 11px 10px;
+      border-radius: 10px;
+      color: #fff;
+    }
+    .btn-call { background: var(--red); }
+    .btn-call.owner-btn { background: var(--blue); }
+    .btn-wa { background: var(--green); }
+
+    .med-list { list-style: none; font-size: 0.92rem; }
+    .med-list li {
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .med-list li:last-child { border-bottom: none; }
+    .med-k { color: var(--muted); font-weight: 600; }
+    .med-v { font-weight: 700; text-align: right; }
+
+    .footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="topbar-left">
+        <!-- Estrella de la vida -->
+        <svg width="26" height="26" viewBox="0 0 100 100" fill="white" aria-hidden="true">
+          <rect x="39" y="6" width="22" height="88" rx="3"/>
+          <rect x="39" y="6" width="22" height="88" rx="3" transform="rotate(60 50 50)"/>
+          <rect x="39" y="6" width="22" height="88" rx="3" transform="rotate(120 50 50)"/>
+        </svg>
+        <h1 data-es="IDENTIFICACIÓN SOS / ICE" data-en="EMERGENCY ID / ICE">IDENTIFICACIÓN SOS / ICE</h1>
+      </div>
+      <div class="lang-switch">
+        <button class="lang-btn active" onclick="setLang('es', this)">ES</button>
+        <button class="lang-btn" onclick="setLang('en', this)">EN</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="name">MANUEL A.C.</div>
+
+      <div class="pills">
+        <div class="pill">
+          <div class="pill-label" data-es="Grupo" data-en="Blood">Grupo</div>
+          <div class="pill-value blood">B+</div>
+        </div>
+        <div class="pill">
+          <div class="pill-label" data-es="Nacimiento" data-en="DOB">Nacimiento</div>
+          <div class="pill-value">23/12/1996</div>
+        </div>
+        <div class="pill">
+          <div class="pill-label" data-es="Alergias" data-en="Allergies">Alergias</div>
+          <div class="pill-value" data-es="NO" data-en="NONE">NO</div>
+        </div>
+      </div>
+
+     <!-- CONTACTOS DE EMERGENCIA -->
+      <div class="section-title" data-es="Teléfonos de emergencia (ICE)" data-en="Emergency Contacts (ICE)">
+        Teléfonos de emergencia (ICE)
+      </div>
+
+      <div class="contact-box">
+        <div class="contact-header">
+          <span class="contact-role" data-es="Pareja (ICE 1)" data-en="Partner (ICE 1)">Pareja (ICE 1)</span>
+          <span class="contact-num">+34 655 189 990</span>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-call" href="tel:+34655189990" data-es="📞 Llamar" data-en="📞 Call">📞 Llamar</a>
+          <a class="btn btn-wa" href="https://wa.me/34655189990" data-es="💬 WhatsApp" data-en="💬 WhatsApp">💬 WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="contact-box">
+        <div class="contact-header">
+          <span class="contact-role" data-es="Madre (ICE 2)" data-en="Mother (ICE 2)">Madre (ICE 2)</span>
+          <span class="contact-num">+34 665 516 641</span>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-call" href="tel:+34665516641" data-es="📞 Llamar" data-en="📞 Call">📞 Llamar</a>
+          <a class="btn btn-wa" href="https://wa.me/34665516641" data-es="💬 WhatsApp" data-en="💬 WhatsApp">💬 WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- MOCHILA PERDIDA -->
+      <div class="section-title" data-es="¿Has encontrado esta mochila?" data-en="Found this backpack?">
+        ¿Has encontrado esta mochila?
+      </div>
+
+      <div class="contact-box owner">
+        <div class="contact-header">
+          <span class="contact-role" data-es="Propietario (Manuel)" data-en="Owner (Manuel)">Propietario (Manuel)</span>
+          <span class="contact-num">+34 665 409 624</span>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-call owner-btn" href="tel:+34665409624" data-es="📞 Llamar" data-en="📞 Call">📞 Llamar</a>
+          <a class="btn btn-wa" href="https://wa.me/34665409624" data-es="💬 WhatsApp" data-en="💬 WhatsApp">💬 WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- INFORMACIÓN MÉDICA -->
+      <div class="section-title" data-es="Información médica" data-en="Medical Information">
+        Información médica
+      </div>
+      <ul class="med-list">
+        <li>
+          <span class="med-k" data-es="Alergias conocidas" data-en="Known allergies">Alergias conocidas</span>
+          <span class="med-v" data-es="Ninguna" data-en="None">Ninguna</span>
+        </li>
+        <li>
+          <span class="med-k" data-es="Medicación habitual" data-en="Current medication">Medicación habitual</span>
+          <span class="med-v" data-es="Ninguna" data-en="None">Ninguna</span>
+        </li>
+        <li>
+          <span class="med-k" data-es="Cirugías previas" data-en="Past surgeries">Cirugías previas</span>
+          <span class="med-v" data-es="Peritonitis (AÑO)" data-en="Peritonitis (YEAR)">Peritonitis (AÑO)</span>
+        </li>
+        <li>
+          <span class="med-k" data-es="Última vacuna tétanos" data-en="Last tetanus shot">Última vacuna tétanos</span>
+          <span class="med-v" data-es="2025" data-en="2025">2025</span>
+        </li>
+        <li>
+          <span class="med-k" data-es="Idioma" data-en="Language">Idioma</span>
+          <span class="med-v" data-es="Español" data-en="Spanish">Español</span>
+        </li>
+      </ul>
+
+      <div class="footer" data-es="Última actualización: Diciembre 2026" data-en="Last updated: December 2026">
+        Última actualización: Diciembre 2026
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function setLang(lang, btn) {
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+        el.textContent = el.getAttribute('data-' + lang);
+      });
+    }
+  </script>
+</body>
+</html>
